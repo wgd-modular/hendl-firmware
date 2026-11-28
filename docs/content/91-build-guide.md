@@ -22,12 +22,12 @@ knobs and a 10-to-16-pin Eurorack power cable.
 
 ## Tools
 
-- A temperature-controlled soldering iron with a small chisel tip — around
-  330 °C for leaded solder, 360 °C for lead-free
+- A temperature-controlled soldering iron with a small chisel tip, set to
+  around 330 °C for leaded solder or 360 °C for lead-free
 - Flux-core solder, 0.5 – 0.8 mm
 - Flush cutters
 - A multimeter for the power check
-- A nut driver or box spanner for the jack and pot nuts — pliers slip and
+- A nut driver or box spanner for the jack and pot nuts. Pliers slip and
   scratch the panel
 - Optional: isopropyl alcohol and an old toothbrush to clean off flux
 
@@ -48,7 +48,7 @@ seconds. Once every pin is soldered, it is a rescue job.
 
 The power header sits on the back, at the top end of the board. It is an open
 2 × 5 pin header without a shroud, so it fits either way round. The board marks
-the **−12 V** end with the words **RED STRIPE** — that is where the red stripe
+the **−12 V** end with the words **RED STRIPE**. That is where the red stripe
 of the ribbon cable goes later.
 
 Seat the header flat against the board, solder one pin from the front, check
@@ -69,7 +69,7 @@ headers from the front. The two rows end up perfectly parallel, and the Pico
 will slide in and out later without force.
 
 Solder one pin at each end of both rows, check that the headers sit flat on the
-board, then do the remaining pins. Take the Pico out again — it goes back in at
+board, then do the remaining pins. Take the Pico out again. It goes back in at
 step 7.
 
 If your Pico 2 came without pins, build the same stack with two 1 × 20 male
@@ -100,11 +100,11 @@ finger. Only when it is flush, solder the other three legs.
 Fit the rest of the front parts, but **do not solder them yet**. The panel
 holds them in place in the next step, and that is what lines them up.
 
-- **Jacks** — drop all nine into their footprints.
-- **Pots** — if your pots have a small anti-rotation tab on the front face,
+- **Jacks:** drop all nine into their footprints.
+- **Pots:** if your pots have a small anti-rotation tab on the front face,
   snap it off with pliers. The panel has no hole for it. Push each pot in until
   its two side lugs click into the board.
-- **LEDs** — the **short leg** goes into the **square pad**. It is the
+- **LEDs:** the **short leg** goes into the **square pad**. It is the
   cathode, and the LED's rim is flat on that side. The long leg goes into the
   round pad. Leave the LEDs loose for now. They find their height in the next
   step.
@@ -147,7 +147,7 @@ and climbs is just the capacitors charging, and that is fine.
 ## 7 · Firmware and Pico 2
 
 A brand-new Pico 2 shows up as a drive named **RP2350** as soon as you plug it
-into USB — no button needed. Open the web flasher at
+into USB, no button needed. Open the web flasher at
 [wgd-modular.github.io/hendl-firmware](https://wgd-modular.github.io/hendl-firmware/)
 in Chrome or Edge and click **Flash hendl**, or drag `hendl.uf2` from the
 releases page onto the drive (see *Updating the Firmware*).
@@ -166,13 +166,13 @@ On a fresh firmware every channel starts in **LFO**, looping, with both mode
 LEDs off. The output LEDs next to the three outputs start to glow and fade with
 the LFOs. Now go through each channel:
 
-1. Turn **Pot 1** — the output LED pulses faster or slower.
-2. Turn **Pot 2** — the waveform changes.
-3. **Short-press** the button — the two mode LEDs count through the modes.
-4. **Long-press** the button — the LEDs flash to confirm the switch to
+1. Turn **Pot 1**. The output LED pulses faster or slower.
+2. Turn **Pot 2**. The waveform changes.
+3. **Short-press** the button. The two mode LEDs count through the modes.
+4. **Long-press** the button. The LEDs flash to confirm the switch to
    triggered.
-5. Patch a clock into the **trigger input** and a CV into the **CV input** —
-   the channel follows both.
+5. Patch a clock into the **trigger input** and a CV into the **CV input**.
+   The channel follows both.
 
 When all three channels pass, put the knobs on and screw the module into your
 case. hendl is ready.
@@ -182,7 +182,7 @@ case. hendl is ready.
 | Symptom | Check |
 |---|---|
 | Nothing lights up | Ribbon cable orientation, Pico 2 seated with its USB end towards the power header, firmware flashed |
-| One LED stays dark | LED in the wrong way round — short leg into the square pad |
-| A button sticks or does not click | Switch not flush on the board, or the panel pulled sideways — loosen the nuts and re-seat |
-| A pot, jack or input does nothing, or jumps | A pin without solder or a dull, grainy joint on that part — reheat it |
-| The module gets warm | Switch off at once and check the ribbon cable — red stripe on RED STRIPE, all ten pins covered |
+| One LED stays dark | LED in the wrong way round. The short leg goes into the square pad |
+| A button sticks or does not click | Switch not flush on the board, or the panel pulled sideways. Loosen the nuts and re-seat |
+| A pot, jack or input does nothing, or jumps | A pin without solder or a dull, grainy joint on that part. Reheat it |
+| The module gets warm | Switch off at once and check the ribbon cable: red stripe on RED STRIPE, all ten pins covered |
