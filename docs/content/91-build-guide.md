@@ -46,19 +46,17 @@ seconds. Once every pin is soldered, it is a rescue job.
 
 ![Back of the board](/docs/assets/assembly/01-power-header.svg)
 
-The power header sits on the back, at the top end of the board. Its
-orientation matters: the board marks the **−12 V** end with the words
-**RED STRIPE**, and that is where the red stripe of the ribbon cable has to
-end up.
-
-If your header is shrouded, plug the ribbon cable into it before you solder and
-check that the stripe lies on the marked side. Then take the cable off again.
+The power header sits on the back, at the top end of the board. It is an open
+2 × 5 pin header without a shroud, so it fits either way round. The board marks
+the **−12 V** end with the words **RED STRIPE** — that is where the red stripe
+of the ribbon cable goes later.
 
 Seat the header flat against the board, solder one pin from the front, check
-that the header sits flush and straight, then solder the other nine.
+that the header sits flush and square, then solder the other nine.
 
-> A header in the wrong way round puts −12 V where +12 V belongs. It is the one
-> mistake in this build that can cost parts, so look twice.
+> With no shroud, nothing stops the cable from going on the wrong way round or
+> shifted by a row. Every time you connect hendl, check that the red stripe
+> lies on **RED STRIPE** and that the plug covers all ten pins.
 
 ## 2 · Pico 2 socket
 
@@ -161,7 +159,8 @@ socket and that nothing is offset by a row.
 ## 8 · First power-up
 
 With the case switched off, connect the ribbon cable: **red stripe to −12 V**
-on both the module and the bus board. Switch on.
+on both the module and the bus board, with the plug covering all ten pins of
+the header. Switch on.
 
 On a fresh firmware every channel starts in **LFO**, looping, with both mode
 LEDs off. The output LEDs next to the three outputs start to glow and fade with
@@ -186,4 +185,4 @@ case. hendl is ready.
 | One LED stays dark | LED in the wrong way round — short leg into the square pad |
 | A button sticks or does not click | Switch not flush on the board, or the panel pulled sideways — loosen the nuts and re-seat |
 | A pot, jack or input does nothing, or jumps | A pin without solder or a dull, grainy joint on that part — reheat it |
-| The module gets warm | Switch off at once and check the power header and ribbon cable orientation |
+| The module gets warm | Switch off at once and check the ribbon cable — red stripe on RED STRIPE, all ten pins covered |

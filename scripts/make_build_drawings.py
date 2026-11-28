@@ -194,12 +194,13 @@ def pads(fp, view, colour, through_only=False):
     return "".join(out)
 
 
-# The power header footprint has no outline of its own; draw the 2×5 shroud.
-SHROUDS = {"J7": ((1.27, -5.08), 8.9, 20.3)}
+# The power header footprint has no outline of its own; draw the plastic strip
+# of the open 2×5 pin header.
+BODIES = {"J7": ((1.27, -5.08), 5.08, 12.7)}
 
 
-def shroud(fp, view, colour, width):
-    (cx, cy), w, h = SHROUDS[fp.ref]
+def body(fp, view, colour, width):
+    (cx, cy), w, h = BODIES[fp.ref]
     corners = [(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2),
                (cx + w / 2, cy + h / 2), (cx - w / 2, cy + h / 2)]
     pts = " ".join(f"{f(x)},{f(y)}" for x, y in (view(*fp.to_board(*c)) for c in corners))
@@ -269,8 +270,8 @@ def drawing(board, footprints, *, back, ink, done=(), notes=(), until=None):
         weight = {"ink": 0.32, "done": 0.22, "faint": 0.16}[group]
         layers[group].append(graphics(fp, view, side, colour, weight, fill_polys=group != "faint"))
         layers[group].append(pads(fp, view, colour))
-        if fp.ref in SHROUDS:
-            layers[group].append(shroud(fp, view, colour, weight * 1.4))
+        if fp.ref in BODIES:
+            layers[group].append(body(fp, view, colour, weight * 1.4))
 
     if cut:
         edge = (f'<polyline points="{f(bx0)},{f(by1)} {f(bx0)},{f(by0)} {f(bx1)},{f(by0)} {f(bx1)},{f(by1)}" '
@@ -421,8 +422,8 @@ def main():
     pots = refs("RV", range(1, 7))
     leds = refs("D", range(3, 12))
 
-    stripe = power.to_board(1.27, -15.23)
-    plus = power.to_board(1.27, 5.07)
+    stripe = power.to_board(1.27, -11.43)
+    plus = power.to_board(1.27, 1.27)
     header = pico.to_board(17.78, -30.48)
     usb = pico.to_board(8.89, 1.5)
 
