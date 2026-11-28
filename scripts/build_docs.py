@@ -8,6 +8,7 @@ front-panel SVG and bundled fonts resolve against the project root.
 
 import datetime
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -35,6 +36,7 @@ PAGES = [
     "content/modes/50-euclidean.md",
     "content/modes/60-smooth-random.md",
     "content/90-specifications.md",
+    "content/91-build-guide.md",
     "content/92-updating-firmware.md",
     "content/95-acknowledgements.md",
 ]
@@ -77,6 +79,31 @@ def build_date():
     return iso or datetime.date.today().isoformat()
 
 
+DRAWING = re.compile(
+    r'#figure\(image\("/docs/assets/assembly/\d[^"]+"[^)]*\),\s*caption: \[.*?\]\s*\)\n*', re.S)
+SECTION = re.compile(r"(?m)^(?==+ )")
+HEADING = re.compile(r"(?m)\A(=+ .*\n(?:<[^>\n]+>\n)?)")
+
+
+def build_steps(source):
+    """Set the numbered build-guide drawings in a column beside their step.
+
+    Close-up details (drawings without a step number) stay in the text column.
+    """
+    sections = SECTION.split(source)
+    for i, section in enumerate(sections):
+        drawings = [m.group(0).strip() for m in DRAWING.finditer(section)]
+        if not drawings:
+            continue
+        body = DRAWING.sub("", section)
+        heading = HEADING.match(body)
+        head = heading.group(1) if heading else ""
+        rest = body[len(head):].strip()
+        figures = ", ".join(d.lstrip("#") for d in drawings)
+        sections[i] = f"{head}#build-step(({figures},))[\n{rest}\n]\n\n"
+    return "".join(sections)
+
+
 def main():
     for tool in ("pandoc", "typst"):
         if shutil.which(tool) is None:
@@ -96,7 +123,7 @@ def main():
     run([
         "pandoc",
         *[str(DOCS / p) for p in PAGES],
-        "--from=gfm",
+        "--from=gfm+implicit_figures",
         "--to=typst",
         "--standalone",
         "--wrap=none",
@@ -112,7 +139,8 @@ def main():
 
     # pandoc wraps every table in `align(center)`, which the cells then inherit.
     # Flush-left reads more deliberate for a control reference.
-    typ.write_text(typ.read_text().replace("align(center)[#table", "align(left)[#table"))
+    source = typ.read_text().replace("align(center)[#table", "align(left)[#table")
+    typ.write_text(build_steps(source))
 
     run([
         "typst", "compile", str(typ), str(pdf),
