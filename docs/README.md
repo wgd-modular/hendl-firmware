@@ -44,6 +44,12 @@ mode LEDs, alongside space to record settings and connections. That blank panel
 is generated from the real one with `scripts/make_blank_panel.py`; re-run it only
 if `front-panel.svg` changes.
 
+The build guide's assembly drawings in `assets/assembly/` are drawn from the KiCad
+board of the hardware project with `scripts/make_build_drawings.py`, which takes
+the path to `pcb.kicad_pcb`. Re-run it only when the board changes. In the
+Markdown, a drawing whose file name starts with a step number sits in a column
+beside its step; the close-up details stay in line with the text.
+
 ## In CI
 
 `.github/workflows/docs.yml` builds the manual on every push and pull request

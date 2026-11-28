@@ -82,6 +82,20 @@
 #show figure.where(kind: table): set figure(supplement: none, numbering: none)
 #show figure.where(kind: table): set align(left)
 
+// ── build-guide drawings ────────────────────────────────────
+#show figure.where(kind: image): set figure(supplement: none, numbering: none, gap: 0.55em)
+#show figure.caption: it => text(font: display, style: "italic", weight: "bold",
+  size: 7.5pt, tracking: 0.06em, fill: faint)[#upper(it.body)]
+
+// A step: instructions on the left, its drawings stacked on the right.
+#let build-step(drawings, body) = block(breakable: false, grid(
+  columns: (1fr, 7.4cm),
+  column-gutter: 0.8cm,
+  align: (left + top, center + top),
+  body,
+  stack(spacing: 0.8cm, ..drawings),
+))
+
 // ── notes (blockquotes) ─────────────────────────────────────
 #show quote.where(block: true): it => block(
   width: 100%, inset: (left: 1em, y: 0.4em), above: 1.3em, below: 1.3em,
